@@ -1,6 +1,8 @@
 # Travel App
 
-**Encontre seu próximo pico de escalada no Brasil.** O Travel App reúne destinos de escalada em rocha para ajudar você a escolher uma região, localizar o destino no mapa e planejar a visita.
+**Encontre seu próximo pico de escalada no Brasil.** Explore seis destinos de escalada em rocha, consulte as trilhas e salve seus favoritos no navegador.
+
+[Abrir o guia publicado](https://travel-app-phi-one.vercel.app/)
 
 ![Pedra do Baú na Serra da Mantiqueira ao pôr do sol](./public/climbing-hero.webp)
 
@@ -9,8 +11,9 @@
 ## Explore o guia
 
 1. Em **Mapa**, busque pelo nome do pico, pela cidade ou pelo estado. Você também pode filtrar por escalada esportiva, tradicional ou boulder.
-2. Selecione um destino para vê-lo no mapa incorporado. Use **Como chegar** para traçar uma rota ou abra o local no **Google Maps**.
-3. Em **Destinos**, confira os três destaques com fotos. No **Guia**, veja o que checar sobre previsão do tempo, acesso e escolha da via antes de sair.
+2. Selecione um destino para ver o que fazer, como é a trilha e o nível recomendado para a escalada. Use **Mostrar mapa** para ver a região ou **Como chegar** para traçar uma rota.
+3. Use **Favoritar** para guardar um pico e **Só favoritos** para rever sua lista. Os favoritos do guia ficam no navegador, sem conta.
+4. Em **Destinos**, confira os três destaques com fotos. No **Guia**, veja o que checar sobre previsão do tempo, acesso e escolha da via antes de sair.
 
 ### Destinos cadastrados
 
@@ -60,8 +63,8 @@ A chave de incorporação é visível ao navegador por design. As restrições n
 
 O site usa **Next.js (App Router), React e TypeScript**. Os destinos vêm de uma lista mantida no projeto, e a busca e os filtros funcionam no navegador.
 
-- [`constants/climbing.ts`](constants/climbing.ts) — cadastro dos picos, modalidades, descrições e buscas do Google Maps.
-- [`components/ClimbingExplorer.tsx`](components/ClimbingExplorer.tsx) — busca, filtros, mapa e cartões de destinos.
+- [`constants/climbing.ts`](constants/climbing.ts) — cadastro dos picos, atividades, trilhas e níveis de escalada.
+- [`components/ClimbingExplorer.tsx`](components/ClimbingExplorer.tsx) — busca, filtros, favoritos, mapa e fichas dos picos.
 - [`components/ClimbingGuide.tsx`](components/ClimbingGuide.tsx) — orientações para planejar a visita.
 
 Os créditos das demais fotos estão no rodapé do site.

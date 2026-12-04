@@ -459,6 +459,53 @@ body {
   color: var(--white);
 }
 
+.favorites-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.favorites-tools p {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.favorite-filter,
+.favorite-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--forest);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.favorite-filter {
+  min-height: 34px;
+}
+
+.favorite-filter:hover,
+.favorite-action:hover {
+  background: #f2f6ee;
+}
+
+.favorite-filter[aria-pressed="true"],
+.favorite-action[data-saved="true"] {
+  border-color: #c6d9ba;
+  background: #eaf2e4;
+}
+
+.favorite-filter[aria-pressed="true"] svg,
+.favorite-action[data-saved="true"] svg,
+.spot-favorite svg {
+  fill: currentColor;
+}
+
 .spot-list {
   display: grid;
   gap: 4px;
@@ -532,14 +579,15 @@ body {
 }
 
 .map-panel {
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
 }
 
 .map-viewport {
   position: relative;
-  flex: 1 0 auto;
-  min-height: 355px;
+  min-height: clamp(240px, 35vw, 340px);
+  border-top: 1px solid var(--line);
   background: #e3ebde;
 }
 
@@ -553,37 +601,116 @@ body {
 
 .map-empty {
   display: grid;
+  flex: 1;
   place-content: center;
   justify-items: center;
   gap: 10px;
+  min-height: 175px;
   padding: 24px;
+  background: #f8faf6;
   color: var(--forest);
   font-weight: 700;
   text-align: center;
 }
 
 .map-details {
+  display: grid;
+  gap: 20px;
+  padding: clamp(15px, 3vw, 28px);
+}
+
+.map-detail-heading {
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 14px 18px;
-  padding: 15px 20px 17px;
-  border-top: 1px solid var(--line);
+  gap: 12px 18px;
 }
 
 .map-description {
   display: grid;
+  flex: 1 1 240px;
+  gap: 8px;
+}
+
+.spot-meta,
+.spot-meta > span:last-child {
+  display: flex;
+  align-items: center;
   gap: 5px;
 }
 
+.spot-meta {
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.favorite-action {
+  min-height: 40px;
+}
+
 .map-description h3 {
-  font-size: 19px;
+  font-size: clamp(25px, 4vw, 34px);
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -.03em;
 }
 
-.map-description p,
+.map-description p {
+  max-width: 62ch;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.spot-guide {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.spot-guide > div {
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #f8faf6;
+}
+
+.spot-guide dt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 7px;
+  color: var(--forest);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.spot-guide dt svg {
+  flex-shrink: 0;
+  color: var(--green);
+}
+
+.spot-guide dd {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.spot-guide dd strong {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--ink);
+}
+
+@container (max-width: 550px) {
+  .spot-guide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .map-note {
   color: var(--muted);
   font-size: 12px;
@@ -592,7 +719,6 @@ body {
 
 .map-actions {
   display: flex;
-  flex: none;
   flex-wrap: wrap;
   gap: 6px;
 }
@@ -613,11 +739,11 @@ body {
   background: #eaf1e6;
 }
 
-.map-link:last-child {
+.map-toggle {
   background: #eaf1e6;
 }
 
-.map-link:last-child:hover {
+.map-toggle:hover {
   background: #dbe9d3;
 }
 
@@ -870,12 +996,6 @@ body {
   font-weight: 750;
 }
 
-@media (max-width: 1030px) {
-  .map-actions {
-    flex-direction: column;
-  }
-}
-
 @media (max-width: 900px) {
   .site-shell {
     width: calc(100% - 48px);
@@ -977,14 +1097,6 @@ body {
     scrollbar-gutter: stable;
   }
 
-  .map-viewport {
-    min-height: 310px;
-  }
-
-  .map-actions {
-    flex-direction: row;
-  }
-
   .destination-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1045,16 +1157,6 @@ body {
 
   .section {
     padding-block: 48px;
-  }
-
-  .map-viewport {
-    min-height: 275px;
-  }
-
-  .map-details {
-    align-items: flex-start;
-    flex-direction: column;
-    padding-inline: 15px;
   }
 
   .destination-grid {
