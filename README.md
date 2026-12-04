@@ -30,7 +30,7 @@ Os pontos no mapa são referências para a região de escalada. Consulte o croqu
 
 ## Rodar localmente
 
-Você precisa de Git, Node.js e npm. O build foi verificado com Node.js 24.
+Você precisa de Git, Node.js 22 ou superior e npm.
 
 ```bash
 git clone https://github.com/memellsss/travel-app.git
